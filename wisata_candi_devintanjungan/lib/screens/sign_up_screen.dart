@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:wisata_candi_devintanjungan/providers/auth_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -18,17 +17,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
   String _errorText = '';
   bool _obscurePassword = true;
 
-  void _signUp() {
-    String name = _nameController.text.trim();
-    String username = _usernameController.text.trim();
-    String password = _passwordController.text.trim();
-
-    if (name.isEmpty || username.isEmpty) {
-      setState(() {
-        _errorText = 'Nama dan Nama Pengguna tidak boleh kosong';
-      });
-      return;
-    }
+  // TODO: 1. Membuat metode _signUp
+  void _signUp() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String name = _nameController.text.trim();
+    final String username = _usernameController.text.trim();
+    final String password = _passwordController.text.trim();
 
     if (password.length < 8 ||
         !password.contains(RegExp(r'[A-Z]')) ||
@@ -46,10 +40,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
       _errorText = '';
     });
 
-    context.read<AuthProvider>().signIn(username);
-    Navigator.popUntil(context, (route) => route.isFirst);
+    await prefs.setString('fullname', name);
+    await prefs.setString('username', username);
+    await prefs.setString('password', password);
+
+    if (!mounted) return;
+    Navigator.pushReplacementNamed(context, '/signin');
   }
 
+  // TODO: 2. Membuat metode dispose
   @override
   void dispose() {
     _nameController.dispose();
@@ -132,7 +131,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              Navigator.pop(context); // Kembali ke SignInScreen
+                              Navigator.pushReplacementNamed(context, '/signin');
                             },
                         ),
                       ],

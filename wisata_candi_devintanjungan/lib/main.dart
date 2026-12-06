@@ -20,7 +20,6 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -29,11 +28,10 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      //home: DetailScreen(candi: candiList[0],),
-      //home: SearchScreen(),
-      //home: HomeScreen(),
       home: const MainScreen(),
+      initialRoute: '/',
       routes: {
+        '/': (context) => const MainScreen(),
         '/main': (context) => const MainScreen(),
         '/homescreen': (context) => const HomeScreen(),
         '/signin': (context) => SignInScreen(),
